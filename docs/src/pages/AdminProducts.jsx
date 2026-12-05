@@ -28,10 +28,14 @@ export default function AdminProducts() {
                 <strong>{p.title}</strong>
                 <span className="meta">{p.vendor?.shop || "Unknown shop"} · {naira(p.price)}</span>
                 <span className={"status" + (p.hidden ? " out" : "")}>{p.hidden ? "Hidden from customers" : "Visible"}</span>
+                {p.promoted && <span className="status">Shown on the Ads page</span>}
               </div>
               <div className="row-actions">
                 <button className="chip" onClick={() => run(() => api(`/admin/products/${p.id}`, { method: "PATCH", body: { hidden: !p.hidden } }))}>
                   {p.hidden ? "Show" : "Hide"}
+                </button>
+                <button className="chip" onClick={() => run(() => api(`/admin/products/${p.id}`, { method: "PATCH", body: { promoted: !p.promoted } }))}>
+                  {p.promoted ? "Remove from ads" : "Promote as ad"}
                 </button>
                 <button className="chip danger" onClick={() => window.confirm(`Delete "${p.title}" permanently?`) && run(() => api(`/admin/products/${p.id}`, { method: "DELETE" }))}>
                   Delete
