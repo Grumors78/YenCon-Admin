@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { api } from "../api.js";
-import { useFetch } from "../useFetch.js";
+import { ListControls, Pager, usePagedList } from "../ListControls.jsx";
 
 export default function AdminVendors() {
-  const { data, error, loading, reload } = useFetch("/admin/vendors");
+  const list = usePagedList("/admin/vendors");
+  const { data, error, loading, reload } = list;
   const [err, setErr] = useState("");
 
   async function patch(v, changes) {
@@ -15,11 +16,14 @@ export default function AdminVendors() {
   return (
     <>
       <h1>Shops</h1>
+      <ListControls list={list} placeholder="Search by shop, town or owner" filters={[["pending", "Awaiting verification"], ["verified", "Verified"], ["suspended", "Suspended"]]} />
       {(error || err) && <p className="form-error" role="alert">{error || err}</p>}
       {loading && !data ? <p className="state">Loading…</p> : items.length === 0 ? (
-        <div className="empty"><h3>No shops yet</h3><p>Shops appear here once sellers set up their profile.</p></div>
+        list.searching
+          ? <div className="empty"><h3>No shops match</h3><p>Try a different search or filter.</p></div>
+          : <div className="empty"><h3>No shops yet</h3><p>Shops appear here once sellers set up their profile.</p></div>
       ) : (
-        <ul className="rows">
+        <ul className="rows" aria-busy={loading}>
           {items.map((v) => {
             const state = v.suspended ? ["Suspended", "out"] : v.verified ? ["Verified", ""] : ["Awaiting verification", "pending"];
             return (
@@ -46,6 +50,7 @@ export default function AdminVendors() {
           })}
         </ul>
       )}
+      <Pager list={list} />
     </>
   );
 }

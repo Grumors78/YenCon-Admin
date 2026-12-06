@@ -1,0 +1,75 @@
+:root {
+  --ink: #1b1f3b; --muted: #5d6280; --paper: #f6f7fb; --card: #ffffff; --line: #dfe2ee;
+  --brand: #2d3fe0; --brand-dark: #1f2db0; --saffron: #ffb400; --ok: #0b7a4b; --radius: 14px;
+  --font-head: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-body: "Nunito Sans", system-ui, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font-body); background: var(--paper); color: var(--ink); line-height: 1.5; }
+h1, h2, h3 { font-family: var(--font-head); line-height: 1.15; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 3px solid var(--saffron); outline-offset: 2px; }
+.btn { display: inline-block; background: var(--brand); color: #fff; border: 0; border-radius: 10px; padding: 10px 18px; font: 700 0.95rem var(--font-body); cursor: pointer; }
+.chip { border: 1px solid var(--line); background: var(--card); border-radius: 99px; padding: 8px 16px; font: 700 0.9rem var(--font-body); cursor: pointer; color: var(--ink); }
+.meta { font-size: 0.82rem; color: var(--muted); }
+.price { font-weight: 800; color: var(--ok); }
+.empty { text-align: center; padding: 64px 16px; display: grid; gap: 12px; justify-items: center; }
+.shop-logo { width: 56px; height: 56px; border-radius: 50%; background: var(--saffron); color: var(--ink); display: grid; place-items: center; font: 800 1.6rem var(--font-head); }
+.logo { font: 800 1.4rem var(--font-head); color: var(--brand); }
+.logo span { color: var(--saffron); }
+.admin-bar { background: var(--card); border-bottom: 1px solid var(--line); height: 60px; display: flex; align-items: center; padding: 0 16px; position: sticky; top: 0; z-index: 10; }
+.dash { max-width: 1100px; margin: 0 auto; padding: 16px 16px 90px; display: grid; gap: 16px; }
+.dash-nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 10; display: flex; background: var(--card); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom, 0px); }
+.dash-nav a { flex: 1; text-align: center; padding: 14px 4px; font-weight: 700; font-size: 0.85rem; color: var(--muted); }
+.dash-nav a.active { color: var(--brand); box-shadow: inset 0 3px 0 var(--brand); }
+@media (min-width: 720px) {
+  .dash { grid-template-columns: 200px 1fr; padding-bottom: 40px; align-items: start; }
+  .dash-nav { position: sticky; top: 76px; flex-direction: column; border: 1px solid var(--line); border-radius: var(--radius); padding: 8px; }
+  .dash-nav a { text-align: left; padding: 10px 12px; border-radius: 10px; font-size: 0.95rem; }
+  .dash-nav a.active { background: var(--paper); box-shadow: none; }
+}
+.dash-main { display: grid; gap: 14px; align-content: start; min-width: 0; }
+.dash-main h1 { font-size: 1.6rem; }
+.dash-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.stat { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; display: grid; gap: 2px; }
+.stat strong { font: 800 1.8rem var(--font-head); }
+.stat span { font-size: 0.82rem; color: var(--muted); }
+.dash-main .btn { justify-self: start; }
+.rows { list-style: none; display: grid; gap: 10px; }
+.row { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px; display: grid; grid-template-columns: 64px 1fr; gap: 12px; align-items: center; }
+.thumb { width: 64px; height: 64px; border-radius: 10px; object-fit: cover; }
+.row-info { display: grid; gap: 2px; }
+.row-actions { grid-column: 1 / -1; display: flex; gap: 8px; flex-wrap: wrap; }
+.status { font-size: 0.8rem; font-weight: 700; color: var(--ok); }
+.status.out { color: #b91c1c; }
+.chip.danger { color: #b91c1c; border-color: #fca5a5; }
+.form { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; display: grid; gap: 14px; max-width: 560px; }
+.form label, .label-text { display: grid; gap: 6px; font-weight: 700; font-size: 0.9rem; }
+.form input:not([type="file"]), .form select, .form textarea { padding: 12px; border: 1px solid var(--line); border-radius: 10px; font: 1rem var(--font-body); width: 100%; }
+.form input[type="file"] { margin-top: 6px; font: 0.9rem var(--font-body); }
+.form-error { color: #b91c1c; font-size: 0.85rem; margin-top: 6px; }
+.previews { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.preview { position: relative; width: 84px; height: 84px; }
+.preview img { width: 100%; height: 100%; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); }
+.preview button { position: absolute; top: -6px; right: -6px; width: 26px; height: 26px; border-radius: 50%; border: 0; background: var(--ink); color: #fff; font-size: 1rem; cursor: pointer; }
+.admin-stats { grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 720px) { .admin-stats { grid-template-columns: repeat(3, 1fr); } }
+.status.pending { color: #b45309; }
+.state { text-align: center; padding: 48px 16px; color: var(--muted); }
+.who { margin-left: auto; display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 0.9rem; }
+.admin-bar { justify-content: space-between; }
+.login { min-height: 100vh; display: grid; place-items: center; padding: 16px; }
+.login .form { width: 100%; max-width: 380px; }
+.form-error .chip { margin-left: 8px; }
+.thumb { object-fit: cover; }
+.notice { background: #fffbeb; border: 1px solid var(--saffron); border-radius: var(--radius); padding: 14px; display: grid; gap: 8px; justify-items: start; }
+.notice code { font: 700 1.3rem monospace; letter-spacing: 0.08em; background: #fff; border: 1px dashed var(--line); border-radius: 8px; padding: 8px 12px; user-select: all; }
+.controls { display: grid; gap: 10px; }
+.search { width: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; font: 1rem var(--font-body); background: var(--card); color: var(--ink); }
+.filters { display: flex; gap: 8px; flex-wrap: wrap; }
+.chip.on { background: var(--brand); border-color: var(--brand); color: #fff; }
+.chip:disabled { opacity: 0.5; cursor: default; }
+.pager { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.pager-note { text-align: center; }
+.status.locked { color: #b45309; }

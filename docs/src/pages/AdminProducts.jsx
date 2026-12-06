@@ -1,10 +1,11 @@
 import { useState } from "react";
 import { api } from "../api.js";
 import { naira, thumb } from "../lib.js";
-import { useFetch } from "../useFetch.js";
+import { ListControls, Pager, usePagedList } from "../ListControls.jsx";
 
 export default function AdminProducts() {
-  const { data, error, loading, reload } = useFetch("/admin/products");
+  const list = usePagedList("/admin/products");
+  const { data, error, loading, reload } = list;
   const [err, setErr] = useState("");
 
   async function run(fn) {
@@ -16,11 +17,12 @@ export default function AdminProducts() {
   return (
     <>
       <h1>Product moderation</h1>
+      <ListControls list={list} placeholder="Search by product, category or shop" filters={[["hidden", "Hidden"], ["promoted", "On the Ads page"]]} />
       {(error || err) && <p className="form-error" role="alert">{error || err}</p>}
       {loading && !data ? <p className="state">Loading…</p> : items.length === 0 ? (
-        <div className="empty"><h3>No products yet</h3></div>
+        <div className="empty"><h3>{list.searching ? "No products match" : "No products yet"}</h3>{list.searching && <p>Try a different search or filter.</p>}</div>
       ) : (
-        <ul className="rows">
+        <ul className="rows" aria-busy={loading}>
           {items.map((p) => (
             <li key={p.id} className="row">
               {p.images[0] ? <img className="thumb" src={thumb(p.images[0])} alt="" /> : <div className="thumb" style={{ background: "#c7cae0" }} aria-hidden="true" />}
@@ -45,6 +47,7 @@ export default function AdminProducts() {
           ))}
         </ul>
       )}
+      <Pager list={list} />
     </>
   );
 }
