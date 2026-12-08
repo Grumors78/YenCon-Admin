@@ -6,6 +6,7 @@ import AdminOverview from "./pages/AdminOverview.jsx";
 import AdminVendors from "./pages/AdminVendors.jsx";
 import AdminProducts from "./pages/AdminProducts.jsx";
 import AdminUsers from "./pages/AdminUsers.jsx";
+import AdminSupport from "./pages/AdminSupport.jsx";
 
 export default function App() {
   const { user, loading } = useAuth();
@@ -18,6 +19,7 @@ export default function App() {
         <Route path="vendors" element={<AdminVendors />} />
         <Route path="products" element={<AdminProducts />} />
         <Route path="users" element={<AdminUsers />} />
+        <Route path="support" element={<AdminSupport />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

@@ -3,7 +3,7 @@ import { useAuth } from "../AuthContext.jsx";
 
 export default function AdminLayout() {
   const { user, logout } = useAuth();
-  const links = [["/", "Overview"], ["/vendors", "Vendors"], ["/products", "Products"], ["/users", "Users"]];
+  const links = [["/", "Overview"], ["/vendors", "Vendors"], ["/products", "Products"], ["/users", "Users"], ["/support", "Support"]];
 
   return (
     <>

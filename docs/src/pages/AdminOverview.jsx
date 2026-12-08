@@ -9,6 +9,7 @@ const LABELS = [
   ["products", "Products"],
   ["hidden", "Hidden products"],
   ["suspended", "Suspended shops"],
+  ["tickets", "Open support messages"],
 ];
 
 // Photos are removed from Cloudinary automatically when products or accounts are deleted.
@@ -45,6 +46,41 @@ function PhotoCleanup() {
   );
 }
 
+// A message from the Yen Con team that appears in every member's notifications.
+const PAGES = [["", "No link"], ["/", "Home page"], ["/ads", "Ads page"], ["/categories", "Categories"], ["/sell", "Sell page"], ["/support", "Help & support"]];
+
+function Announcement() {
+  const [s, setS] = useState({ busy: false, msg: "", error: "" });
+
+  async function send(e) {
+    e.preventDefault();
+    const form = e.target;
+    const f = new FormData(form);
+    if (!window.confirm("Send this message to every member? It can't be taken back.")) return;
+    setS({ busy: true, msg: "", error: "" });
+    try {
+      const d = await api("/admin/announcements", { method: "POST", body: { title: f.get("title"), body: f.get("body"), link: f.get("link") } });
+      form.reset();
+      setS({ busy: false, msg: `Sent to ${d.sent} member${d.sent === 1 ? "" : "s"}.`, error: "" });
+    } catch (err) { setS({ busy: false, msg: "", error: err.message }); }
+  }
+
+  return (
+    <form className="notice announce" onSubmit={send} aria-label="Send an announcement">
+      <strong>Announcement</strong>
+      <span className="meta">Sends a notification to every member.</span>
+      <label>Title<input name="title" required minLength={3} maxLength={100} /></label>
+      <label>Message<textarea name="body" required maxLength={300} rows={3} /></label>
+      <label>When tapped, open
+        <select name="link" defaultValue="">{PAGES.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select>
+      </label>
+      {s.error && <span className="form-error" role="alert">{s.error}</span>}
+      {s.msg && <span className="status" role="status">{s.msg}</span>}
+      <span className="row-actions"><button className="btn" type="submit" disabled={s.busy}>{s.busy ? "Sending…" : "Send to everyone"}</button></span>
+    </form>
+  );
+}
+
 export default function AdminOverview() {
   const { data, error, loading, reload } = useFetch("/admin/stats");
   return (
@@ -59,6 +95,7 @@ export default function AdminOverview() {
             ))}
           </div>
         )}
+      <Announcement />
       <PhotoCleanup />
     </>
   );
